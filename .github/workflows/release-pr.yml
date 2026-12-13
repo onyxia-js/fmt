@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   maintain:
-    if: github.repository == 'octane-xplat/fmt'
+    if: github.repository == 'onyxia-js/fmt'
     runs-on: ubuntu-latest
     steps:
       - name: Require release credential

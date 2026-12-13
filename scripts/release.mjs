@@ -169,7 +169,7 @@ export function notes(root, version, prepare = false) {
 				: `# ${log === 'CHANGELOG.md' ? 'Changelog' : 'Fixlog'}\n`
 
 			assert.ok(!old.includes(`## [${version}]`), `${version} already recorded in ${log}`)
-			const heading = `## [${version}](https://github.com/octane-xplat/fmt/releases/tag/v${version}) — ${new Date().toISOString().slice(0, 10)}`
+			const heading = `## [${version}](https://github.com/onyxia-js/fmt/releases/tag/v${version}) — ${new Date().toISOString().slice(0, 10)}`
 			const [title, ...rest] = old.split('\n')
 			writeFileSync(target, `${title}\n\n${heading}\n\n${bodies.join('\n\n')}\n${rest.join('\n')}`)
 			for (const name of files) {
