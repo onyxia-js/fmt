@@ -1,6 +1,6 @@
 {
   "name": "@onyxia-js/fmt",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Octane Xplat formatter: safe Oxlint fixes + Oxfmt + Xplat spacing, in-process",
   "license": "MIT",
   "type": "module",
@@ -45,14 +45,14 @@
     "typescript": "^5.9.0"
   },
   "optionalDependencies": {
-    "@onyxia-js/fmt-darwin-arm64": "0.3.0",
-    "@onyxia-js/fmt-darwin-x64": "0.3.0",
-    "@onyxia-js/fmt-linux-arm64-gnu": "0.3.0",
-    "@onyxia-js/fmt-linux-x64-gnu": "0.3.0",
-    "@onyxia-js/fmt-linux-arm64-musl": "0.3.0",
-    "@onyxia-js/fmt-linux-x64-musl": "0.3.0",
-    "@onyxia-js/fmt-win32-arm64": "0.3.0",
-    "@onyxia-js/fmt-win32-x64": "0.3.0"
+    "@onyxia-js/fmt-darwin-arm64": "0.4.0",
+    "@onyxia-js/fmt-darwin-x64": "0.4.0",
+    "@onyxia-js/fmt-linux-arm64-gnu": "0.4.0",
+    "@onyxia-js/fmt-linux-x64-gnu": "0.4.0",
+    "@onyxia-js/fmt-linux-arm64-musl": "0.4.0",
+    "@onyxia-js/fmt-linux-x64-musl": "0.4.0",
+    "@onyxia-js/fmt-win32-arm64": "0.4.0",
+    "@onyxia-js/fmt-win32-x64": "0.4.0"
   },
   "repository": {
     "type": "git",
