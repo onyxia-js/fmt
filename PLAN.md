@@ -1,6 +1,6 @@
 # Octane Xplat formatter implementation plan
 
-Build `@octane-xplat/fmt` in `octane-xplat/fmt`: a Rust formatting engine that
+Build `@onyxia-js/fmt` in `octane-xplat/fmt`: a Rust formatting engine that
 combines selected safe Oxlint fixes, Oxfmt, and Octane Xplat's custom AST fixes.
 The existing `xplat` CLI will load this engine through a Node native binding,
 making `xplat fmt` the recommended formatter for Octane Xplat projects.
@@ -138,7 +138,7 @@ crates/node/                 # Node-API binding over the core
 src/                        # npm loader and TypeScript public surface
 tests/fixtures/             # shared source inputs and expected outputs
 tests/                      # Node, packed-consumer, and process checks
-package.json                # @octane-xplat/fmt
+package.json                # @onyxia-js/fmt
 pnpm-lock.yaml
 .github/workflows/          # checks and native build matrix
 ```
@@ -386,7 +386,7 @@ This milestone changes `octane-xplat/octane-xplat` separately. Read its current
 release guidance before editing. Preserve unrelated work and commit each
 repository's changes independently.
 
-Add the declared `@octane-xplat/fmt` dependency to `packages/cli`, register the
+Add the declared `@onyxia-js/fmt` dependency to `packages/cli`, register the
 command, and implement discovery and check/write/stdin modes around the shared
 text API. Exercise the packed package first; do not depend on an unpublished
 workspace-only resolution arrangement.

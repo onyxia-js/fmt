@@ -31,15 +31,15 @@ function repository(t) {
 	write(
 		'package.json',
 		JSON.stringify({
-			name: '@octane-xplat/fmt',
+			name: '@onyxia-js/fmt',
 			version: '0.1.1',
-			optionalDependencies: { '@octane-xplat/fmt-darwin-arm64': '0.1.1' },
+			optionalDependencies: { '@onyxia-js/fmt-darwin-arm64': '0.1.1' },
 		}),
 	)
 	mkdirSync(join(root, 'npm/darwin-arm64'), { recursive: true })
 	write(
 		'npm/darwin-arm64/package.json',
-		JSON.stringify({ name: '@octane-xplat/fmt-darwin-arm64', version: '0.1.1' }),
+		JSON.stringify({ name: '@onyxia-js/fmt-darwin-arm64', version: '0.1.1' }),
 	)
 	mkdirSync(join(root, 'crates/node'), { recursive: true })
 	write(
@@ -108,7 +108,7 @@ test('bump aligns npm, optional dependencies, Rust workspace, lock entries and g
 	}
 	assert.equal(
 		JSON.parse(readFileSync(join(root, 'package.json'))).optionalDependencies[
-			'@octane-xplat/fmt-darwin-arm64'
+			'@onyxia-js/fmt-darwin-arm64'
 		],
 		'0.2.0-rc.1',
 	)

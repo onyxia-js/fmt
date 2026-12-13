@@ -1,5 +1,5 @@
 /**
- * `@octane-xplat/fmt` — reusable in-process formatter for Octane Xplat
+ * `@onyxia-js/fmt` — reusable in-process formatter for Octane Xplat
  * projects. One `Formatter` compiles the blessed lint-fix preset and resolved
  * format options once, then formats caller-owned text without touching the
  * filesystem or spawning any tool.

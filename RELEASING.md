@@ -13,7 +13,7 @@ and one shared npm/Rust version.
 2. Mark the draft ready, review the version and CI results, then merge.
 3. Once main's `ci` workflow succeeds, `release.yml` builds the tested revision
    for all eight targets, tags it, publishes platform packages followed by
-   `@octane-xplat/fmt`, and creates a GitHub Release. That GitHub Release marks
+   `@onyxia-js/fmt`, and creates a GitHub Release. That GitHub Release marks
    publication complete. The workflow then refreshes the next release PR.
 
 The next version comes from commits touching `src/`, `crates/`, `npm/`, root
@@ -88,7 +88,9 @@ Configure these before enabling the workflows:
    owner `onyxia-js`, repository `fmt`, workflow `release.yml`, with direct
    publishing allowed. This is separate from `RELEASE_TOKEN`; no npm token
    is used. Confirm each package's publishing settings on npmjs.com. Packages
-   must already exist before configuring a trusted publisher.
+   must already exist before configuring a trusted publisher. Bootstrap any
+   missing `@onyxia-js` packages with an authorized initial publish before
+   relying on this workflow.
 3. Ensure branch rules require the normal `ci` checks on release PRs.
 
 The publisher uses npm on Node 24 with `id-token: write` and provenance.

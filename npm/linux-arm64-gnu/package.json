@@ -1,5 +1,5 @@
 {
-	"name": "@octane-xplat/fmt-linux-arm64-gnu",
+	"name": "@onyxia-js/fmt-linux-arm64-gnu",
 	"version": "0.3.0",
 	"license": "MIT",
 	"os": [

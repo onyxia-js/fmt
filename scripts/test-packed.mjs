@@ -1,4 +1,4 @@
-// Packs @octane-xplat/fmt and installs it into a scratch consumer with no
+// Packs @onyxia-js/fmt and installs it into a scratch consumer with no
 // workspace context, no Rust toolchain, and no repo checkout — proving the
 // published artifact loads and formats on its own.
 import { execFileSync } from 'node:child_process'
@@ -29,7 +29,7 @@ try {
 	execFileSync('pnpm', ['add', join(root, tgz)], { cwd: consumer, stdio: 'inherit' })
 
 	const smoke = `
-    import { createFormatter } from '@octane-xplat/fmt'
+    import { createFormatter } from '@onyxia-js/fmt'
     const fmt = await createFormatter({ cwd: process.cwd() })
     const result = await fmt.formatText({ path: 'demo.tsrx', source: 'export function V() @{ const x = 1; <p>{x}</p> }' })
     if (!result.ok) { console.error(result.diagnostics); process.exit(1) }

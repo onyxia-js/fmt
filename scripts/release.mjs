@@ -177,7 +177,7 @@ export function notes(root, version, prepare = false) {
 			}
 		}
 	}
-	const body = sections.join('\n\n') || `Release @octane-xplat/fmt ${version}.`
+	const body = sections.join('\n\n') || `Release @onyxia-js/fmt ${version}.`
 	if (prepare) {
 		writeFileSync(join(root, '.release-notes.md'), `${body}\n`)
 	}

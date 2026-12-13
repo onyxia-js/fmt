@@ -1,4 +1,4 @@
-# @octane-xplat/fmt
+# @onyxia-js/fmt
 
 The Octane Xplat formatter: one in-process pipeline that applies selected safe
 Oxlint fixes, canonical Oxfmt, and the framework's statement-spacing rule to
@@ -8,7 +8,7 @@ Everything runs in the host Node process (including Oxfmt worker threads) —
 no `oxlint`/`oxfmt` binaries, no Node subprocesses, no Rust executables.
 
 ```ts
-import { createFormatter } from "@octane-xplat/fmt";
+import { createFormatter } from "@onyxia-js/fmt";
 
 const formatter = await createFormatter({ cwd: projectRoot });
 const result = await formatter.formatText({ path: "src/Cart.tsrx", source });
@@ -85,7 +85,7 @@ from the pinned engine's `apps/oxfmt/src/core/support.rs`; update it and the
 coverage tests when upgrading Oxfmt.
 
 ```ts
-import { supportsPath } from '@octane-xplat/fmt';
+import { supportsPath } from '@onyxia-js/fmt';
 supportsPath('theme.css'); // true
 supportsPath('README'); // true
 supportsPath('pnpm-lock.yaml'); // false
@@ -103,7 +103,7 @@ Requires Node.js 20.19+ or 22.12+ (matching Oxfmt).
 
 The engine is a Node-API (napi-rs) addon over the pinned `tsrx-org/oxc`
 revision `5487f8f11625dbfa8f62e7f17ab22cfe44d18600`. Published platform
-packages are named `@octane-xplat/fmt-<platform>` for macOS arm64/x64, Linux
+packages are named `@onyxia-js/fmt-<platform>` for macOS arm64/x64, Linux
 arm64/x64 (glibc and musl), and Windows arm64/x64. Consumers need no Rust
 toolchain and no postinstall download.
 

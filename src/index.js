@@ -1,4 +1,4 @@
-// @octane-xplat/fmt — Node-API loader and public surface.
+// @onyxia-js/fmt — Node-API loader and public surface.
 // Loads the prebuilt native engine for the host platform, a local build under
 // crates/node/ during development, or an explicit OCTANE_FMT_NATIVE path.
 // Formatting never spawns oxlint/oxfmt/node/rustc: the engine runs in-process.
@@ -12,14 +12,14 @@ export { supportsPath } from './support.js'
 const require = createRequire(import.meta.url)
 
 const PLATFORM_PACKAGES = {
-	'darwin-arm64': '@octane-xplat/fmt-darwin-arm64',
-	'darwin-x64': '@octane-xplat/fmt-darwin-x64',
-	'linux-arm64-gnu': '@octane-xplat/fmt-linux-arm64-gnu',
-	'linux-x64-gnu': '@octane-xplat/fmt-linux-x64-gnu',
-	'linux-arm64-musl': '@octane-xplat/fmt-linux-arm64-musl',
-	'linux-x64-musl': '@octane-xplat/fmt-linux-x64-musl',
-	'win32-arm64': '@octane-xplat/fmt-win32-arm64',
-	'win32-x64': '@octane-xplat/fmt-win32-x64',
+	'darwin-arm64': '@onyxia-js/fmt-darwin-arm64',
+	'darwin-x64': '@onyxia-js/fmt-darwin-x64',
+	'linux-arm64-gnu': '@onyxia-js/fmt-linux-arm64-gnu',
+	'linux-x64-gnu': '@onyxia-js/fmt-linux-x64-gnu',
+	'linux-arm64-musl': '@onyxia-js/fmt-linux-arm64-musl',
+	'linux-x64-musl': '@onyxia-js/fmt-linux-x64-musl',
+	'win32-arm64': '@onyxia-js/fmt-win32-arm64',
+	'win32-x64': '@onyxia-js/fmt-win32-x64',
 }
 
 function hostKey() {
@@ -64,7 +64,7 @@ function loadNative() {
 		}
 	}
 	throw new Error(
-		`@octane-xplat/fmt has no native engine for this host (${key}). ` +
+		`@onyxia-js/fmt has no native engine for this host (${key}). ` +
 			`Tried: ${tried.join(', ')}. ` +
 			`Install the matching platform package or set OCTANE_FMT_NATIVE.`,
 	)

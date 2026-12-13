@@ -1,5 +1,5 @@
 {
-	"name": "@octane-xplat/fmt-win32-arm64",
+	"name": "@onyxia-js/fmt-win32-arm64",
 	"version": "0.3.0",
 	"license": "MIT",
 	"os": [
