@@ -1,20 +1,9 @@
 # Releases
 
-Releases follow the same model as `octane-xplat/octane-xplat`: a maintained
-draft release PR, Conventional Commit version inference, stable publication
-from green main CI. This repository keeps pnpm, its eight native build targets,
-and one shared npm/Rust version.
+Prepare and publish releases manually. The main package and all eight native
+packages share one npm and Rust version.
 
-## Cut a stable release
-
-1. Merge normal changes to `main`. `release-pr.yml` creates or refreshes the
-   draft `release/lockstep` PR with versions and release notes. Do not bump
-   manifests or push release tags by hand.
-2. Mark the draft ready, review the version and CI results, then merge.
-3. Once main's `ci` workflow succeeds, `release.yml` builds the tested revision
-   for all eight targets, tags it, publishes platform packages followed by
-   `@onyxia-js/fmt`, and creates a GitHub Release. That GitHub Release marks
-   publication complete. The workflow then refreshes the next release PR.
+## Choose a version
 
 The next version comes from commits touching `src/`, `crates/`, `npm/`, root
 package/Cargo manifests and lockfiles, or `rust-toolchain.toml` since the latest
@@ -33,13 +22,10 @@ Inspect the inferred version without editing files:
 pnpm release:version
 ```
 
-A manual override belongs to the release PR workflow. Blank input preserves
-an existing override; `auto` restores inference. Prerelease overrides publish
-under npm's `next` tag and create a GitHub prerelease.
+Use an explicit version when you need to override inference.
 
 ```sh
-gh workflow run release-pr.yml -f version=0.2.0
-gh workflow run release-pr.yml -f version=auto
+pnpm release:version 0.4.0
 ```
 
 ## Release notes
@@ -56,45 +42,42 @@ minimal usage or migration example when an API changes.
 Empty documents now format successfully instead of returning an error.
 ```
 
-Preview notes with `pnpm release:preview 0.2.0`. The release PR moves pending
-notes into `CHANGELOG.md` and `FIXLOG.md`, preserving published history.
+## Prepare and publish
 
-## Retry a release
+1. Preview the pending notes, then bump the manifests and consume the notes.
+   Substitute the version you intend to publish.
 
-For a failed publication, use **Re-run failed jobs**. Missing
-packages are packed before any upload and exact versions already on npm are
-skipped. A subsequent green main CI run also resumes an incomplete stable
-release from its original tag, even if main advanced. Manual stable dispatch
-requires current main to have passed CI:
+   ```sh
+   pnpm release:preview 0.4.0
+   node scripts/release.mjs bump 0.4.0
+   node scripts/release.mjs prepare 0.4.0
+   ```
 
-```sh
-gh workflow run release.yml
-```
+2. Run the [development checks](README.md#development). Build the native addon
+   for each target listed in the platform manifests under `npm/`. Use a host
+   or cross-compilation toolchain for each target. For example, on macOS arm64:
 
-Historical tags created before this automation are treated as completed legacy
-releases even though they have no GitHub Releases. They are never republished.
-Native cross-builds run on GitHub; only the host target is exercised by the
-existing Node and packed-consumer CI tests.
+   ```sh
+   pnpm exec napi build --release -p octane-fmt-node --target aarch64-apple-darwin
+   cp crates/node/octane-fmt.node npm/darwin-arm64/octane-fmt.darwin-arm64.node
+   ```
 
-## Repository setup
+   Stage each binary at the path specified by that platform manifest's
+   `main` field. The packed smoke test covers the current host.
 
-Configure these before enabling the workflows:
+3. Commit the prepared release and tag that revision. From that revision, use
+   an npm account with publish access to the `@onyxia-js` scope. Publish
+   each of the eight platform packages before the main package. These
+   commands illustrate the order for a stable release:
 
-1. Add the repository secret `RELEASE_TOKEN`: a fine-grained PAT for this
-   repository with Contents, Pull requests, and Workflows read/write. It
-   maintains the release PR and pushes tags. A PAT is required so release PR
-   writes trigger CI, and tags can include workflow changes.
-2. Configure npm trusted publishing for **all nine packages**, using GitHub
-   owner `onyxia-js`, repository `fmt`, workflow `release.yml`, with direct
-   publishing allowed. This is separate from `RELEASE_TOKEN`; no npm token
-   is used. Confirm each package's publishing settings on npmjs.com. Packages
-   must already exist before configuring a trusted publisher. Bootstrap any
-   missing `@onyxia-js` packages with an authorized initial publish before
-   relying on this workflow.
-3. Ensure branch rules require the normal `ci` checks on release PRs.
+   ```sh
+   npm publish ./npm/darwin-arm64 --access public --tag latest
+   # Repeat for the seven remaining platform directories before continuing.
+   npm publish . --access public --tag latest
+   ```
 
-The publisher uses npm on Node 24 with `id-token: write` and provenance.
-[npm's trusted publishing requirements](https://docs.npmjs.com/trusted-publishers/)
-require npm 11.5.1+ and Node 22.14+; pnpm remains the install/build tool.
+   Use `--tag next` for every package in a prerelease. When retrying a partial
+   release, check the exact versions on npm and publish only the missing ones.
 
-Run `pnpm test:release` and `actionlint` when changing release tooling.
+4. Push the release commit and tag, then create a GitHub Release with the
+   prepared notes. Mark it as a prerelease when publishing to `next`.

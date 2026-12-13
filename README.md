@@ -107,14 +107,29 @@ packages are named `@onyxia-js/fmt-<platform>` for macOS arm64/x64, Linux
 arm64/x64 (glibc and musl), and Windows arm64/x64. Consumers need no Rust
 toolchain and no postinstall download.
 
-Development: `pnpm build` compiles the host binary under `crates/node/`.
-Releases follow the [release PR workflow](RELEASING.md): Conventional Commits
-prepare a draft version PR; merging it publishes after main CI passes. CI
-builds all eight targets and publishes the `fmt-<platform>` packages before
-the main package.
-`pnpm test` runs the Node suite; `pnpm test:packed` packs and exercises the
-artifact in a clean consumer. `cargo fmt --check`, `cargo clippy
--- -D warnings`, and `cargo test` cover the Rust side.
+## Development
+
+Build the host binary and run the Node tests, including the packed-package
+test in a clean consumer.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm typecheck
+pnpm test
+pnpm test:release
+pnpm test:packed
+```
+
+Run the Rust workspace checks separately.
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+See [Releasing](RELEASING.md) for the manual build and publication process.
 
 ## Performance
 
