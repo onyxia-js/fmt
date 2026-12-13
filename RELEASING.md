@@ -85,7 +85,7 @@ Configure these before enabling the workflows:
    maintains the release PR and pushes tags. A PAT is required so release PR
    writes trigger CI, and tags can include workflow changes.
 2. Configure npm trusted publishing for **all nine packages**, using GitHub
-   owner `octane-xplat`, repository `fmt`, workflow `release.yml`, with direct
+   owner `onyxia-js`, repository `fmt`, workflow `release.yml`, with direct
    publishing allowed. This is separate from `RELEASE_TOKEN`; no npm token
    is used. Confirm each package's publishing settings on npmjs.com. Packages
    must already exist before configuring a trusted publisher.
