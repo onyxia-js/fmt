@@ -9,15 +9,25 @@ Install the CLI from a checkout using the [pinned Rust toolchain](rust-toolchain
 cargo install --path crates/core --locked
 ```
 
-Run it from the project directory. The path selects syntax and per-file
-configuration. The CLI reads UTF-8 from stdin and writes the result to stdout.
+Run from the project directory. With no paths, the CLI formats the current
+directory in place. It also accepts files, directories, and quoted globs.
+
+```sh
+onyxia-fmt
+onyxia-fmt --check src
+onyxia-fmt --list-different 'src/**/*.ts'
+onyxia-fmt --write src/example.ts
+```
+
+For child-process use, pipe UTF-8 source to stdin. The path selects syntax
+and configuration, and stdout contains only the formatted source.
 
 ```sh
 printf 'const answer=42;\n' | onyxia-fmt --stdin-filepath src/example.ts
 ```
 
-Ignored paths return the original input. On a formatting error, the CLI exits
-with status 1, writes diagnostics to stderr, and writes nothing to stdout.
-Invalid arguments exit with status 2.
+Use `--config path/to/.oxfmtrc.json` to override the discovered formatter
+config. Check and list modes exit with status 1 when formatting differs.
+Formatting failures exit with status 2 and report diagnostics on stderr.
 
 [Development and Rust library usage](CONTRIBUTING.md)

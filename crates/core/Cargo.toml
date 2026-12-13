@@ -12,6 +12,7 @@ name = "onyxia-fmt"
 path = "src/main.rs"
 
 [dependencies]
+bpaf = "0.9.26"
 globset = "0.4.16"
 ignore = "0.4.25"
 # The OXC crates below must share the revision `oxc_adapter` pins (OXC_REVISION
