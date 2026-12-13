@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
+description = "JavaScript, TypeScript, and TSRX formatting engine and CLI"
+
+[[bin]]
+name = "onyxia-fmt"
+path = "src/main.rs"
+
 [dependencies]
 globset = "0.4.16"
 ignore = "0.4.25"

@@ -99,12 +99,6 @@ impl Engine {
         self.lint.should_ignore(path) || self.format.should_ignore(&self.cwd, path)
     }
 
-    /// Resolved Oxfmt options for the Node API's additional language lanes.
-    #[must_use]
-    pub fn format_options(&self, path: &Path) -> serde_json::Value {
-        serde_json::Value::Object(self.format.options_for(&self.cwd, path).raw)
-    }
-
     /// Runs the full pipeline over caller-owned text.
     ///
     /// # Errors

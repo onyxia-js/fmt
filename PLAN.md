@@ -1,5 +1,7 @@
 # Octane Xplat formatter implementation plan
 
+Historical design plan for the original Node distribution. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current Rust crate and CLI.
+
 Build `@onyxia-js/fmt` in `octane-xplat/fmt`: a Rust formatting engine that
 combines selected safe Oxlint fixes, Oxfmt, and Octane Xplat's custom AST fixes.
 The existing `xplat` CLI will load this engine through a Node native binding,

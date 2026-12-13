@@ -1,8 +1,8 @@
+/target/
+
+# Local artifacts from the former npm distribution.
 node_modules/
-target/
 *.node
 *.tgz
 .pnpm-store/
 coverage/
-
-# Generated release PR body
