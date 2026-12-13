@@ -28,29 +28,12 @@ Use an explicit version when you need to override inference.
 pnpm release:version 0.4.0
 ```
 
-## Release notes
-
-Add `.changelog/<description>.md` for useful features or breaking changes, or
-`.changelog/fixes/<description>.md` for bugs shipped in a stable release.
-Internal changes and bugs fixed before release need no note. A note starts
-with a level-three title, a blank line, and a short description. Include a
-minimal usage or migration example when an API changes.
-
-```md
-### Format empty documents
-
-Empty documents now format successfully instead of returning an error.
-```
-
 ## Prepare and publish
 
-1. Preview the pending notes, then bump the manifests and consume the notes.
-   Substitute the version you intend to publish.
+1. Bump the manifests using the version you intend to publish.
 
    ```sh
-   pnpm release:preview 0.4.0
    node scripts/release.mjs bump 0.4.0
-   node scripts/release.mjs prepare 0.4.0
    ```
 
 2. Run the [development checks](README.md#development). Build the native addon
@@ -80,4 +63,5 @@ Empty documents now format successfully instead of returning an error.
    release, check the exact versions on npm and publish only the missing ones.
 
 4. Push the release commit and tag, then create a GitHub Release with the
-   prepared notes. Mark it as a prerelease when publishing to `next`.
+   user-facing changes and any migration steps. Mark it as a prerelease when
+   publishing to `next`.

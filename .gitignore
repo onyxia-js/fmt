@@ -6,4 +6,3 @@ target/
 coverage/
 
 # Generated release PR body
-.release-notes.md

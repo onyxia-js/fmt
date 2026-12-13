@@ -1,5 +1,8 @@
 # @onyxia-js/fmt
 
+If you used `@octane-xplat/fmt`, update your dependency and imports to
+`@onyxia-js/fmt`.
+
 The Octane Xplat formatter: one in-process pipeline that applies selected safe
 Oxlint fixes, canonical Oxfmt, and the framework's statement-spacing rule to
 JS/TS/JSX/TSX and `.tsrx` source. All other Oxfmt file types pass through

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { bump, commitBump, gate, nextRelease, notes, validVersion } from './release.mjs'
+import { bump, commitBump, gate, nextRelease, validVersion } from './release.mjs'
 
 function repository(t) {
 	const root = mkdtempSync(join(tmpdir(), 'fmt-release-'))
@@ -119,21 +119,6 @@ test('bump aligns npm, optional dependencies, Rust workspace, lock entries and g
 	const loader = readFileSync(join(root, 'crates/node/index.js'), 'utf8')
 	assert.match(loader, /bindingPackageVersion !== '0\.2\.0-rc\.1'/)
 	assert.match(loader, /expected 0\.2\.0-rc\.1 but got/)
-})
-
-test('release notes preview is read-only; preparation consumes notes and preserves history', (t) => {
-	const { root, write } = repository(t)
-	mkdirSync(join(root, '.changelog/fixes'), { recursive: true })
-	write('.changelog/syntax.md', '### More syntax\n\nFormat more source files.\n')
-	write('.changelog/fixes/crash.md', '### Handle empty input\n\nEmpty input no longer crashes.\n')
-	write('CHANGELOG.md', '# Changelog\n\n## Older release\n\nExisting notes.\n')
-	assert.match(notes(root, '0.2.0'), /More syntax/)
-	assert.ok(existsSync(join(root, '.changelog/syntax.md')))
-	notes(root, '0.2.0', true)
-	assert.ok(!existsSync(join(root, '.changelog/syntax.md')))
-	assert.ok(!existsSync(join(root, '.changelog/fixes/crash.md')))
-	assert.match(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), /More syntax[\s\S]*Older release/)
-	assert.match(readFileSync(join(root, 'FIXLOG.md'), 'utf8'), /Handle empty input/)
 })
 
 test('stable gate skips historical tags and completed releases, resumes exact tagged revision', (t) => {

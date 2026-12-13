@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -133,57 +133,6 @@ export function bump(root, version) {
 	}
 }
 
-export function notes(root, version, prepare = false) {
-	validVersion(version)
-	const sections = []
-	for (const [folder, log] of [
-		['.changelog', 'CHANGELOG.md'],
-		['.changelog/fixes', 'FIXLOG.md'],
-	]) {
-		const path = join(root, folder)
-		const files = existsSync(path)
-			? readdirSync(path)
-					.filter((name) => name.endsWith('.md'))
-					.sort()
-			: []
-
-		const bodies = files.map((name) => {
-			const body = read(join(path, name)).trim()
-			assert.match(
-				body,
-				/^### .+\n\n\S/,
-				`${folder}/${name}: expected a level-three title and description`,
-			)
-			return body
-		})
-
-		if (!bodies.length) {
-			continue
-		}
-
-		sections.push(`## ${log === 'CHANGELOG.md' ? 'Changes' : 'Fixes'}\n\n${bodies.join('\n\n')}`)
-		if (prepare) {
-			const target = join(root, log)
-			const old = existsSync(target)
-				? read(target)
-				: `# ${log === 'CHANGELOG.md' ? 'Changelog' : 'Fixlog'}\n`
-
-			assert.ok(!old.includes(`## [${version}]`), `${version} already recorded in ${log}`)
-			const heading = `## [${version}](https://github.com/onyxia-js/fmt/releases/tag/v${version}) — ${new Date().toISOString().slice(0, 10)}`
-			const [title, ...rest] = old.split('\n')
-			writeFileSync(target, `${title}\n\n${heading}\n\n${bodies.join('\n\n')}\n${rest.join('\n')}`)
-			for (const name of files) {
-				rmSync(join(path, name))
-			}
-		}
-	}
-	const body = sections.join('\n\n') || `Release @onyxia-js/fmt ${version}.`
-	if (prepare) {
-		writeFileSync(join(root, '.release-notes.md'), `${body}\n`)
-	}
-	return body
-}
-
 // Only a missing object is absence. Authentication/network errors must stop releases.
 export function githubReleaseExists(tag) {
 	const result = spawnSync(
@@ -289,17 +238,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 			result = nextRelease(root, arg)
 		} else if (command === 'bump') {
 			bump(root, arg)
-		} else if (command === 'prepare') {
-			notes(root, arg, true)
-		} else if (command === 'preview') {
-			console.log(notes(root, arg))
 		} else if (command === 'publish') {
 			publish(root, arg)
 		} else if (command === 'gate') {
 			result = gate(root, arg)
 		} else {
 			throw new Error(
-				'usage: release.mjs version [override] | bump|prepare|preview <version> | publish <dist-tag> | gate <sha>',
+				'usage: release.mjs version [override] | bump <version> | publish <dist-tag> | gate <sha>',
 			)
 		}
 
