@@ -89,6 +89,27 @@ fn has_line_break(text: &str) -> bool {
     first_line_break(text).is_some()
 }
 
+/// A block comment that starts on the statement's line belongs to that
+/// statement. Start the spacing gap after it so line breaks inside the
+/// comment do not count as statement separators.
+fn spacing_end(source: &str, end: u32, next_start: u32) -> u32 {
+    let Some(gap) = source.get(end as usize..next_start as usize) else {
+        return end;
+    };
+    let mut rest = gap;
+    loop {
+        let trimmed = rest.trim_start_matches([' ', '\t']);
+        let Some((_, after)) = trimmed
+            .strip_prefix("/*")
+            .and_then(|comment| comment.split_once("*/"))
+        else {
+            break;
+        };
+        rest = after;
+    }
+    end + u32::try_from(gap.len() - rest.len()).unwrap_or(0)
+}
+
 fn has_blank_line_after(source: &str, end: u32, next_start: u32) -> bool {
     let (end, next_start) = (end as usize, next_start as usize);
     if end > next_start || next_start > source.len() {
@@ -217,12 +238,13 @@ pub fn find_spacing_violations(source: &str, containers: &[Container]) -> Vec<Sp
             // clustered kinds gets a blank line even for single-line members.
             let boundary =
                 current.kind != next.kind && (current.kind.clusters() || next.kind.clusters());
+            let end = spacing_end(source, current.end, next.start);
             if (!is_multiline(*current, source) && !boundary)
-                || has_blank_line_after(source, current.end, next.start)
+                || has_blank_line_after(source, end, next.start)
             {
                 continue;
             }
-            let (position, text) = insert_blank_line(source, current.end, next.start);
+            let (position, text) = insert_blank_line(source, end, next.start);
             violations.push(SpacingViolation {
                 position,
                 text,
@@ -232,14 +254,16 @@ pub fn find_spacing_violations(source: &str, containers: &[Container]) -> Vec<Sp
 
         if let Some(render_start) = container.render_start
             && let Some(setup) = statements.last()
-            && !has_blank_line_after(source, setup.end, render_start)
         {
-            let (position, text) = insert_blank_line(source, setup.end, render_start);
-            violations.push(SpacingViolation {
-                position,
-                text,
-                node_start: setup.start,
-            });
+            let end = spacing_end(source, setup.end, render_start);
+            if !has_blank_line_after(source, end, render_start) {
+                let (position, text) = insert_blank_line(source, end, render_start);
+                violations.push(SpacingViolation {
+                    position,
+                    text,
+                    node_start: setup.start,
+                });
+            }
         }
     }
     violations

@@ -205,3 +205,16 @@ fn declaration_mode_survives_safe_fix_validation_and_format_drift_reparse() {
     }
     std::fs::remove_dir_all(directory).unwrap();
 }
+
+#[test]
+fn adds_spacing_after_attached_block_comments_without_changing_them() {
+    let directory = std::env::temp_dir().join("octane-fmt-core-block-comment");
+    std::fs::create_dir_all(&directory).unwrap();
+    let engine = engine(&directory);
+    let path = Path::new("comment.ts");
+    let source = "const value = 1 /* keep\n  this exact */ /* also keep */\nshow(value)\n";
+    let expected = "const value = 1 /* keep\n  this exact */ /* also keep */\n\nshow(value)\n";
+
+    assert_eq!(engine.format_text(path, source).unwrap().code, expected);
+    assert!(!engine.format_text(path, expected).unwrap().changed);
+}
