@@ -1,6 +1,6 @@
 /target/
 
-# Local artifacts from the former npm distribution.
+# Local npm and build artifacts.
 node_modules/
 *.node
 *.tgz

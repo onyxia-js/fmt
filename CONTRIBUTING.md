@@ -40,10 +40,39 @@ project configuration, and caller overrides in that order.
 
 ## Release
 
-Update the workspace version in `Cargo.toml` and refresh `Cargo.lock`, then
-run the checks above. Build `onyxia-fmt` on each target you intend to distribute.
-Commit and tag the tested revision and attach the binaries to its GitHub
-Release. Consumers can also install from a Git tag with Cargo.
+Keep the Cargo workspace version, `Cargo.lock`, npm package version, and
+all optional dependency versions in sync. Run the Rust checks above and
+build the CLI in release mode for each target below.
+
+| Platform package suffix | Rust target |
+| --- | --- |
+| `darwin-arm64` | `aarch64-apple-darwin` |
+| `darwin-x64` | `x86_64-apple-darwin` |
+| `linux-arm64-gnu` | `aarch64-unknown-linux-gnu` |
+| `linux-arm64-musl` | `aarch64-unknown-linux-musl` |
+| `linux-x64-gnu` | `x86_64-unknown-linux-gnu` |
+| `linux-x64-musl` | `x86_64-unknown-linux-musl` |
+| `win32-arm64` | `aarch64-pc-windows-msvc` |
+| `win32-x64` | `x86_64-pc-windows-msvc` |
+
+Pack each executable using its platform suffix. For example, on macOS arm64:
+
+```sh
+cargo build --release --locked --bin onyxia-fmt --target aarch64-apple-darwin
+npm run pack:platform -- darwin-arm64 target/aarch64-apple-darwin/release/onyxia-fmt
+npm pack --pack-destination target/npm
+```
+
+The main package contains the CLI launcher. npm selects the native package
+using its OS, CPU, and libc metadata. Neither package runs installation
+scripts. The npm package exposes a command only. Rust applications can
+continue using the crate directly.
+
+Smoke-test the main and matching platform tarballs in a clean directory with
+`npm install`, then run `npx onyxia-fmt --version` and a stdin formatting
+example. Publish all eight platform tarballs before the main package so
+fresh installs can resolve the executable. Commit and tag the tested
+revision.
 
 ## Update the formatter dependencies
 

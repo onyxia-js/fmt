@@ -1,0 +1,34 @@
+{
+  "name": "@onyxia-js/fmt",
+  "version": "0.5.0",
+  "description": "Rust formatter CLI for JavaScript, TypeScript, and TSRX",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onyxia-js/fmt.git"
+  },
+  "bin": {
+    "onyxia-fmt": "./bin/onyxia-fmt.cjs"
+  },
+  "exports": {},
+  "files": ["bin/onyxia-fmt.cjs"],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "pack:platform": "node scripts/pack-platform.mjs"
+  },
+  "optionalDependencies": {
+    "@onyxia-js/fmt-darwin-arm64": "0.5.0",
+    "@onyxia-js/fmt-darwin-x64": "0.5.0",
+    "@onyxia-js/fmt-linux-arm64-gnu": "0.5.0",
+    "@onyxia-js/fmt-linux-arm64-musl": "0.5.0",
+    "@onyxia-js/fmt-linux-x64-gnu": "0.5.0",
+    "@onyxia-js/fmt-linux-x64-musl": "0.5.0",
+    "@onyxia-js/fmt-win32-arm64": "0.5.0",
+    "@onyxia-js/fmt-win32-x64": "0.5.0"
+  }
+}

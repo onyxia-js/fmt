@@ -3,11 +3,16 @@
 A Rust formatter for JavaScript, TypeScript, JSX, TSX, and TSRX with Oxfmt,
 selected safe Oxlint fixes, and statement spacing.
 
-Install the CLI from a checkout using the [pinned Rust toolchain](rust-toolchain.toml).
+Install the CLI as a development dependency. The npm package ships a
+prebuilt Rust executable and exposes the `onyxia-fmt` command.
 
 ```sh
-cargo install --path crates/core --locked
+npm install --save-dev @onyxia-js/fmt
+npx onyxia-fmt --check
 ```
+
+With the [pinned Rust toolchain](rust-toolchain.toml), you can also install
+from a checkout with `cargo install --path crates/core --locked`.
 
 Run from the project directory. With no paths, the CLI formats the current
 directory in place. It also accepts files, directories, and quoted globs.
